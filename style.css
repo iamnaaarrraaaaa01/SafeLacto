@@ -1,0 +1,1407 @@
+/* ================= Variables ================= */
+:root {
+  --color-blue: #178ed5;
+  --color-pink: #f6bfc9;
+  --color-pink-light: #fef0f2;
+  --color-pink-border: rgba(246, 191, 201, 0.45);
+  --color-black: #000000;
+  --color-bg: #fcfcfc;
+  --color-white: #ffffff;
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --radius-full: 9999px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --transition: all 0.25s ease-in-out;
+}
+
+/* ================= Base Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-black);
+}
+
+body {
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ================= Container ================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-pink-border);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-logo img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-text .safe { color: var(--color-blue); }
+.brand-text .lacto { color: var(--color-pink); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-black);
+  font-weight: 600;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-pink);
+  color: var(--color-white);
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.96);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(246, 191, 201, 0.45);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-blue);
+  border: 1.5px solid var(--color-pink);
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  transition: var(--transition);
+}
+
+.btn-outline:hover {
+  background: var(--color-pink-light);
+  transform: translateY(-2px);
+}
+
+/* ================= Hero Section ================= */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 65px + 48px);
+  min-height: calc(100svh - 65px + 48px);
+  padding: 48px 24px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border-radius: 0 0 32px 32px;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ffffff 0%, #edf7fd 55%, #fff3f5 100%);
+}
+
+.hero-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  column-gap: clamp(48px, 5vw, 72px);
+  row-gap: 40px;
+}
+
+.hero-tagline {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.tagline-blue { color: var(--color-blue); }
+.tagline-pink { color: var(--color-pink); }
+
+.hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: var(--color-black);
+}
+
+.hero-description {
+  font-size: 15px;
+  color: var(--color-black);
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pilot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  color: var(--color-black);
+}
+
+.pilot-badge .material-symbols-rounded {
+  color: var(--color-blue);
+  font-size: 17px;
+}
+
+/* ================= Hero Visual ================= */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fff7f8 100%);
+  border: 1.5px solid var(--color-pink-border);
+  border-radius: 32px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 16px 40px rgba(246, 191, 201, 0.28), 0 4px 12px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden; /* Keeps all visuals neatly contained inside the rounded frame */
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Subtle decorative warm background halo inside the card */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(246, 191, 201, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The Model Photo: Soft fade at the bottom to erase the hard cut edge */
+.hero-img {
+  width: 100%;
+  max-width: 360px;
+  height: 350px;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  position: relative;
+  z-index: 2;
+  /* Smooth mask that fades out the harsh bottom cut-off */
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  transition: transform 0.3s ease;
+}
+
+.hero-card:hover .hero-img {
+  transform: scale(1.02);
+}
+
+/* Elevated Floating Shield Badge */
+.hero-floating-badge {
+  position: relative;
+  z-index: 3;
+  margin-top: -16px; /* Pulls slightly over the soft-faded bottom of the image */
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-pink);
+  padding: 9px 20px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(23, 142, 213, 0.12), 0 4px 12px rgba(246, 191, 201, 0.35);
+  white-space: nowrap;
+}
+
+.shield-icon {
+  color: var(--color-blue);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.badge-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-sub {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--color-blue);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.badge-main {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+/* ================= Section Headers ================= */
+.section {
+  padding: 60px 0;
+  scroll-margin-top: 80px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.pill-badge {
+  display: inline-block;
+  background: var(--color-pink-light);
+  color: var(--color-blue);
+  border: 1px solid var(--color-pink);
+  padding: 5px 16px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.pill-badge-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-pink-light);
+  color: var(--color-blue);
+  border: 1px solid var(--color-pink);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pill-badge-sm .material-symbols-rounded {
+  font-size: 15px;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--color-black);
+}
+
+.section-header p {
+  font-size: 14.5px;
+  color: var(--color-black);
+}
+
+/* ================= Prototype Showcase (Screen-Fitted) ================= */
+.prototype-section {
+  padding: 44px 0 56px;
+  background: linear-gradient(135deg, #edf7fd 0%, #ffffff 55%, #e8f4fb 100%);
+}
+
+.prototype-section .section-header {
+  margin-bottom: 24px;
+}
+
+.prototype-section .section-header h2 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.prototype-section .section-header p {
+  font-size: 13.5px;
+}
+
+/* Feature 3-Pillar Cards */
+/* Displays the three main feature cards in an equal-width grid. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.feature-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+}
+
+.icon-circle {
+  width: 42px;
+  height: 42px;
+  background: var(--color-pink-light);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-blue);
+  margin-bottom: 12px;
+}
+
+.feature-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  font-size: 12.5px;
+  color: var(--color-black);
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: var(--color-pink-light);
+  color: var(--color-blue);
+  border: 1px solid var(--color-pink);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ================= 4-Step Onboarding Workflow (Fit Screen) ================= */
+/* Builds the provider registration process and four image cards. */
+.proto-showcase-block {
+  margin-top: 16px;
+  margin-bottom: 36px;
+}
+
+.onboarding-banner {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.onboarding-banner-left h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 4px 0 6px;
+}
+
+.onboarding-banner-left p {
+  font-size: 12.5px;
+  color: var(--color-black);
+  max-width: 650px;
+  line-height: 1.45;
+}
+
+.zero-unverified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-pink-light);
+  color: var(--color-blue);
+  border: 1.5px solid var(--color-pink);
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.step-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.05);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.step-number {
+  width: 22px;
+  height: 22px;
+  background: var(--color-blue);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-blue);
+}
+
+.step-badge .material-symbols-rounded {
+  font-size: 14px;
+}
+
+/* Phone Frame Sizing - 4-Step Phones (NO WHITE SPACE FIX) */
+.step-frame {
+  width: 100%;
+  max-width: 176px;
+  aspect-ratio: 1 / 2;
+  height: auto;
+  margin: 0 auto 10px;
+  background: #000000; /* Pure black chassis */
+  border: 5px solid #1a2232;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  background: #000000;
+  display: block;
+}
+
+.step-card h4 {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.step-card p {
+  font-size: 11.5px;
+  color: var(--color-black);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 3 Mobile Experiences Grid (Buyer, Provider, Admin) */
+/* Displays the buyer, provider, and administrator experience cards. */
+.phone-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.proto-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.proto-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+}
+
+.proto-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.proto-role-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proto-role-title h4 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.role-icon {
+  color: var(--color-blue);
+  font-size: 18px;
+}
+
+.role-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.role-pill.buyer {
+  background: #e6f4fc;
+  color: var(--color-blue);
+  border: 1px solid #bce1fa;
+}
+
+.role-pill.seller {
+  background: var(--color-pink-light);
+  color: #c94a65;
+  border: 1px solid var(--color-pink);
+}
+
+.role-pill.admin {
+  background: #f1f4f9;
+  color: #3b506c;
+  border: 1px solid #d4dce8;
+}
+
+/* 3 Phones Frame Sizing (NO WHITE SPACE FIX) */
+.mockup-frame {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 2;
+  height: auto;
+  margin: 0 auto 14px;
+  background: #000000; /* Pure black chassis */
+  border: 6px solid #1a2232;
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mockup-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  background: #000000;
+  display: block;
+}
+
+.proto-card-body h5 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--color-blue);
+}
+
+.proto-card-body ul {
+  padding-left: 16px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ================= Mission / Vision ================= */
+/* Controls the mission, vision, and strategic objectives cards. */
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.mv-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.mv-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot.blue { background-color: var(--color-blue); }
+.dot.pink { background-color: var(--color-pink); }
+
+.mv-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mv-card p {
+  font-size: 13.5px;
+  color: var(--color-black);
+}
+
+/* Objectives Card */
+.objectives-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin-bottom: 48px;
+}
+
+.objectives-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.objective-item {
+  display: flex;
+  gap: 14px;
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  background: var(--color-pink);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.objective-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.objective-item p {
+  font-size: 12.5px;
+  color: var(--color-black);
+}
+
+/* ================= Team Section ================= */
+/* Controls member photos, names, roles, descriptions, and contact details. */
+.team-block {
+  margin-bottom: 48px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.team-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-wrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--color-pink);
+  overflow: hidden;
+  margin-bottom: 16px;
+  background-color: var(--color-pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.role-badge {
+  display: inline-block;
+  background: var(--color-pink-light);
+  color: var(--color-blue);
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.team-card p {
+  font-size: 12.5px;
+  color: var(--color-black);
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.team-contact {
+  width: 100%;
+  border-top: 1px solid var(--color-pink-border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-black);
+}
+
+.contact-line .material-symbols-rounded {
+  font-size: 15px;
+  color: var(--color-blue);
+}
+
+/* ================= Compliance Notice ================= */
+/* Displays health, legal, cold-chain, and regulatory information. */
+.notice-card {
+  background: #ffffff;
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+}
+
+.notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-pink-border);
+}
+
+.notice-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-blue);
+  letter-spacing: 0.5px;
+}
+
+.p2p-tag {
+  background: var(--color-pink-light);
+  color: var(--color-black);
+  border: 1px solid var(--color-pink);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.notice-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.notice-col h4 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--color-blue);
+}
+
+.notice-col p {
+  font-size: 12.5px;
+  color: var(--color-black);
+  margin-bottom: 10px;
+}
+
+.notice-col ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.tips-box {
+  background: var(--color-pink-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid var(--color-pink);
+}
+
+.tips-box p {
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ================= Contact Section ================= */
+/* Controls office, email, hotline, and call-to-action areas. */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.contact-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-pink-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  text-align: center;
+}
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--color-pink-light);
+  color: var(--color-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.contact-type {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  letter-spacing: 0.5px;
+}
+
+.contact-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 6px 0 8px;
+}
+
+.contact-card p {
+  font-size: 12.5px;
+  color: var(--color-black);
+  margin-bottom: 16px;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.contact-detail a {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+.contact-detail.hotlines {
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* CTA Banner */
+/* Creates the highlighted registration banner near the contact section. */
+.cta-banner {
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-pink-light) 100%);
+  border: 1.5px solid var(--color-pink);
+  border-radius: 24px;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cta-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--color-blue);
+}
+
+.cta-text h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 4px 0;
+}
+
+.cta-text p {
+  font-size: 14px;
+  color: var(--color-black);
+}
+
+.btn-primary.large {
+  padding: 14px 30px;
+  font-size: 14.5px;
+  flex-shrink: 0;
+}
+
+/* ================= Footer ================= */
+/* Controls the lower page navigation, details, and copyright row. */
+.footer {
+  background: var(--color-white);
+  border-top: 1px solid var(--color-pink-border);
+  padding: 48px 0 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.5fr;
+  gap: 36px;
+  margin-bottom: 32px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: var(--color-black);
+}
+
+.footer-col p {
+  font-size: 12.5px;
+  color: var(--color-black);
+  line-height: 1.6;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col ul a {
+  text-decoration: none;
+  color: var(--color-black);
+  font-size: 13.5px;
+  transition: var(--transition);
+}
+
+.footer-col ul a:hover {
+  color: var(--color-blue);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-pink-border);
+  padding-top: 18px;
+}
+
+.footer-bottom-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-black);
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--color-black);
+}
+
+/* ================= Promotional Video ================= */
+/* Controls the video text and embedded media layout. */
+.video-section {
+  background: var(--color-pink-light);
+  border-top: 1px solid var(--color-pink-border);
+  border-bottom: 1px solid var(--color-pink-border);
+}
+
+.video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 36px;
+}
+
+.video-copy h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 6px 0 12px;
+}
+
+.video-copy > p {
+  max-width: 520px;
+}
+
+.video-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.video-highlights span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-white);
+  border: 1px solid var(--color-pink);
+  border-radius: var(--radius-full);
+  padding: 7px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.video-highlights .material-symbols-rounded {
+  color: var(--color-blue);
+  font-size: 17px;
+}
+
+.video-frame {
+  background: var(--color-black);
+  border: 6px solid var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: var(--color-black);
+}
+
+/* ================= Reusable Layout Utilities ================= */
+/* Adds consistent spacing before the three mobile-experience section header. */
+.section-header-spaced {
+  margin-top: 52px;
+  margin-bottom: 24px;
+}
+
+/* Removes the default extra bottom margin from the footer logo. */
+.footer-brand {
+  margin-bottom: 12px;
+}
+
+/* ================= Responsive Layout ================= */
+/* Changes the layout when the browser width becomes smaller. */
+@media (max-width: 992px) {
+  .nav-container {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+  }
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+  .hero-content {
+    min-width: 0;
+  }
+  .hero-description {
+    margin: 0 auto 24px;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+  .feature-grid,
+  .phone-showcase-grid,
+  .team-grid,
+  .contact-grid,
+  .objectives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step-frame {
+    max-width: 160px;
+  }
+  .mockup-frame {
+    max-width: 176px;
+  }
+  .mission-vision-grid,
+  .notice-columns,
+  .footer-container,
+  .video-layout {
+    grid-template-columns: 1fr;
+  }
+  .video-copy {
+    text-align: center;
+  }
+  .video-copy > p {
+    margin: 0 auto;
+  }
+  .video-highlights {
+    justify-content: center;
+  }
+  .onboarding-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+  .nav-container {
+    padding: 10px 16px;
+  }
+  .brand-logo {
+    gap: 8px;
+  }
+  .brand-logo img {
+    height: 32px;
+  }
+  .brand-text {
+    font-size: 19px;
+  }
+  .nav-links {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav-links a {
+    font-size: 11px;
+  }
+  .nav-actions .btn-primary {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  .prototype-section {
+    padding: 32px 0 40px;
+  }
+  .prototype-section .section-header h2 {
+    font-size: 21px;
+  }
+  .hero-tagline {
+    font-size: 32px;
+  }
+  .feature-grid,
+  .phone-showcase-grid,
+  .team-grid,
+  .contact-grid,
+  .objectives-grid {
+    grid-template-columns: 1fr;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .step-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    column-gap: 12px;
+    padding: 12px;
+  }
+  .step-header {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+  }
+  .step-frame {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    width: min(100%, 130px);
+    max-width: none;
+    margin: 0 auto;
+    border-width: 4px;
+    border-radius: 25px;
+  }
+  .step-card h4 {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    text-align: left;
+    font-size: 13px;
+  }
+  .step-card p {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    text-align: left;
+    font-size: 11px;
+  }
+  .mockup-frame {
+    max-width: 160px;
+  }
+  .onboarding-banner {
+    padding: 14px;
+  }
+  .cta-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+  .zero-unverified-badge {
+    white-space: normal;
+  }
+  .section {
+    padding: 40px 0;
+  }
+}
